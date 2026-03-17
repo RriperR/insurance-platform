@@ -1,5 +1,5 @@
 [project]
-name = "insurance-api"
+name = "insurance-platform"
 version = "0.1.0"
 description = "Infrastructure scaffold for an insurance backend built with Django and DRF."
 readme = "README.md"

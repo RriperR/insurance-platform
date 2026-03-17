@@ -161,7 +161,7 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Insurance API",
+    "TITLE": "Insurance Platform API",
     "DESCRIPTION": "API for the insurance backend project.",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
