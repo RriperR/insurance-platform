@@ -45,6 +45,9 @@ INSTALLED_APPS = [
     "apps.common.apps.CommonConfig",
     "apps.accounts.apps.AccountsConfig",
     "apps.products.apps.ProductsConfig",
+    "apps.applications.apps.ApplicationsConfig",
+    "apps.payments.apps.PaymentsConfig",
+    "apps.policies.apps.PoliciesConfig",
 ]
 
 MIDDLEWARE = [
