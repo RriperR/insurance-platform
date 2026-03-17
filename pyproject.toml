@@ -1,0 +1,73 @@
+[project]
+name = "insurance-api"
+version = "0.1.0"
+description = "Infrastructure scaffold for an insurance backend built with Django and DRF."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "Django>=5.2,<5.3",
+  "djangorestframework>=3.16,<3.17",
+  "gunicorn>=23.0,<24.0",
+  "psycopg[binary]>=3.2,<3.3",
+  "python-dotenv>=1.0,<2.0",
+]
+
+[dependency-groups]
+dev = [
+  "django-stubs>=5.2,<5.3",
+  "djangorestframework-stubs>=3.16,<3.17",
+  "mypy>=1.18,<1.19",
+  "pytest>=8.4,<8.5",
+  "pytest-django>=4.11,<4.12",
+  "ruff>=0.13,<0.14",
+]
+
+[tool.uv]
+default-groups = ["dev"]
+package = false
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "B",
+  "UP",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.10"
+plugins = ["mypy_django_plugin.main", "mypy_drf_plugin.main"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+strict = true
+mypy_path = ["src"]
+exclude = ["^tests/"]
+
+[[tool.mypy.overrides]]
+module = [
+  "gunicorn.*",
+]
+ignore_missing_imports = true
+
+[tool.django-stubs]
+django_settings_module = "config.settings.local"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
