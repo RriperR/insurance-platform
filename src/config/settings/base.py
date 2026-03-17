@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.common.apps.CommonConfig",
     "apps.accounts.apps.AccountsConfig",
+    "apps.products.apps.ProductsConfig",
 ]
 
 MIDDLEWARE = [
