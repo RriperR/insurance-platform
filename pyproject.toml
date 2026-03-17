@@ -7,6 +7,7 @@ requires-python = ">=3.10,<3.13"
 dependencies = [
   "Django>=5.2,<5.3",
   "djangorestframework>=3.16,<3.17",
+  "djangorestframework-simplejwt>=5.4,<5.5",
   "gunicorn>=23.0,<24.0",
   "psycopg[binary]>=3.2,<3.3",
   "python-dotenv>=1.0,<2.0",
@@ -38,6 +39,9 @@ select = [
   "B",
   "UP",
 ]
+
+[tool.ruff.lint.extend-per-file-ignores]
+"src/apps/*/migrations/*.py" = ["E501", "I001"]
 
 [tool.ruff.format]
 quote-style = "double"
