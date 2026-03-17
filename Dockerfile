@@ -21,6 +21,8 @@ RUN uv sync --frozen --no-dev || uv sync --no-dev
 
 COPY . .
 
+RUN python manage.py collectstatic --noinput --settings=config.settings.prod
+
 RUN chmod +x /app/scripts/entrypoint.sh
 
 EXPOSE 8000
